@@ -3,11 +3,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "vite build && vite build --ssr src/render.tsx --outDir node_modules/.wander-render && node scripts/prerender.mjs",
+    "build": "vite build && vite build --ssr src/render.tsx --outDir node_modules/.wander-render && node scripts/prerender.mjs && node scripts/seo.mjs",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "test": "npm run build && npm run test:static && npm run test:browser",
-    "test:static": "node --test tests/static.test.mjs",
+    "test:static": "node --test tests/static.test.mjs tests/release.test.mjs",
     "test:browser": "playwright test"
   },
   "dependencies": {
@@ -24,5 +24,9 @@
     "@types/react-dom": "19.3.0",
     "typescript": "5.9.3",
     "vite": "7.3.8"
+  },
+  "version": "1.0.0",
+  "engines": {
+    "node": "24.x"
   }
 }

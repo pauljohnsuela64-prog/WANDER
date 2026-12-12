@@ -1,0 +1,70 @@
+{
+  "jsGzip": 46387,
+  "assets": [
+    {
+      "file": "fraunces-latin-ext-wght-italic-BfTTTDIL.woff2",
+      "bytes": 40528,
+      "gzip": 40561
+    },
+    {
+      "file": "fraunces-latin-ext-wght-normal-Ca2vKHc0.woff2",
+      "bytes": 33584,
+      "gzip": 33617
+    },
+    {
+      "file": "fraunces-latin-wght-italic-Py8at3oI.woff2",
+      "bytes": 45656,
+      "gzip": 45689
+    },
+    {
+      "file": "fraunces-latin-wght-normal-ukD16Tqj.woff2",
+      "bytes": 36620,
+      "gzip": 36653
+    },
+    {
+      "file": "fraunces-vietnamese-wght-italic-BicUS2cM.woff2",
+      "bytes": 12948,
+      "gzip": 12971
+    },
+    {
+      "file": "fraunces-vietnamese-wght-normal-CnvboYUG.woff2",
+      "bytes": 11572,
+      "gzip": 11595
+    },
+    {
+      "file": "index-CChUCsKf.js",
+      "bytes": 117207,
+      "gzip": 46387
+    },
+    {
+      "file": "index-DfInl5kc.css",
+      "bytes": 13670,
+      "gzip": 5723
+    },
+    {
+      "file": "manrope-cyrillic-wght-normal-DfGDO6bq.woff2",
+      "bytes": 14352,
+      "gzip": 14375
+    },
+    {
+      "file": "manrope-greek-wght-normal-DYTlBpHj.woff2",
+      "bytes": 9268,
+      "gzip": 9291
+    },
+    {
+      "file": "manrope-latin-ext-wght-normal-C-cYlMBm.woff2",
+      "bytes": 15160,
+      "gzip": 15183
+    },
+    {
+      "file": "manrope-latin-wght-normal-B6Sd7_ZV.woff2",
+      "bytes": 24532,
+      "gzip": 24560
+    },
+    {
+      "file": "manrope-vietnamese-wght-normal-CYN2vEce.woff2",
+      "bytes": 8388,
+      "gzip": 8411
+    }
+  ]
+}
