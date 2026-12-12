@@ -24,7 +24,7 @@ test('serves distinct static entry documents and a real 404', async () => {
     const html = await response.text();
     assert.ok(html.includes(`<title>${title}</title>`));
     assert.ok(html.includes(`<h1${path === '/' ? ' id="cover-title"' : ''}>${heading}`));
-    assert.doesNotMatch(html, /<script\b/);
+    assert.match(html, /<script type="module"/);
     assert.match(html, /<meta name="description" content="[^"]+"/);
   }
   assert.equal((await fetch(base + '/destinations/unknown/')).status, 404);

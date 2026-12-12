@@ -55,13 +55,17 @@ function Home() {
         <a className="button" href="#destinations">Explore destinations <span aria-hidden="true">↓</span></a>
       </div>
       <figure className="cover-frame">
-        <Photo photo={batanes.photo} hero />
+        <div className="aperture"><Photo photo={batanes.photo} hero /></div>
         <figcaption>{batanes.photo.caption}</figcaption>
       </figure>
     </section>
     <section className="destinations" id="destinations" aria-labelledby="destination-title">
       <div className="section-heading"><div><p className="eyebrow">The Philippines</p><h2 id="destination-title">Where to wander</h2></div></div>
-      <ul className="destination-grid">
+      <div className="rail-controls" hidden>
+        <button type="button" aria-controls="destination-list" aria-label="Previous destination">←</button>
+        <button type="button" aria-controls="destination-list" aria-label="Next destination">→</button>
+      </div>
+      <ul className="destination-grid" id="destination-list">
         {destinations.map(place => <li key={place.slug}>
           <article className="destination-card">
             <Photo photo={place.photo} />
@@ -87,7 +91,7 @@ function Guide({ place }: { place: typeof destinations[number] }) {
         <h1>{place.name}</h1>
         <p className="dek">{guide.deck}</p>
       </header>
-      <figure className="story-frame"><Photo photo={place.photo} hero /><figcaption>{place.photo.caption} · {place.photo.author}</figcaption></figure>
+      <figure className="story-frame"><div className="aperture"><Photo photo={place.photo} hero /></div><figcaption>{place.photo.caption} · {place.photo.author}</figcaption></figure>
       <div className="chapters">{guide.chapters.map(([title, body]) =>
         <section key={title}><h2>{title}</h2><p>{body}</p></section>
       )}</div>
@@ -111,4 +115,3 @@ export const pages = [
     content: renderToStaticMarkup(<Guide place={place} />),
   })),
 ];
-

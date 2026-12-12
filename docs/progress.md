@@ -1,5 +1,20 @@
 # WANDER progress
 
+## Phase 03 · Motion implemented, manual acceptance pending
+
+Phase 02 was accepted and merged at 873d3a4. Phase 03 is uncommitted on codex/phase-03-motion. See [motion design and manual acceptance](phase-03.md).
+
+Production build, TypeScript, two HTTP tests and eleven Chromium tests passed. The JS bundle is 45.3 KiB gzip. Three cold runs per route used headless Chromium, a 390 × 844 viewport at DPR 2, native scroll during the entrance, loopback serving and no CPU or network throttling. Median results:
+
+| Route | Transfer KiB | LCP ms | CLS | p95 frame interval ms |
+| --- | ---: | ---: | ---: | ---: |
+| Home | 643.6 | 236 | 0 | 16.8 |
+| Batanes | 228.1 | 212 | 0 | 16.8 |
+| Banaue | 289.1 | 228 | 0 | 16.8 |
+| Siquijor | 240.2 | 188 | 0 | 16.7 |
+
+Frame intervals measure requestAnimationFrame scheduling during load and scroll. Real-device GPU performance, touch, zoom, screen-reader and cross-browser review remain manual.
+
 ## Phase 02 · Destination guides ready for manual acceptance
 
 Phase 01 passed manual acceptance and merged at de77019. Phase 02 is uncommitted on codex/phase-02-guides. All three guides have original chapters, dated primary-source visitor links, accessible responsive photographs and linked credits. See [editorial record and manual checks](phase-02.md).
