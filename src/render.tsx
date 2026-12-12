@@ -2,11 +2,13 @@ import type { ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { destinations, type Photograph } from './destinations';
 
+import { guides } from './guides';
+
 const [batanes] = destinations;
-const batanesPath = '/destinations/batanes/';
+
 
 function Photo({ photo, hero = false }: { photo: Photograph; hero?: boolean }) {
-  const widths = hero ? [640, 1280, 1920] : [480, 960];
+  const widths = hero && photo.file === 'vayang' ? [640, 1280, 1920] : [480, 960];
   return <img
     src={`/media/${photo.file}-${widths[0]}.webp`}
     srcSet={widths.map(width => `/media/${photo.file}-${width}.webp ${width}w`).join(', ')}
@@ -66,7 +68,7 @@ function Home() {
             <p className="eyebrow">{place.region}</p>
             <h3>{place.name}</h3>
             <p>{place.teaser}</p>
-            {place.slug === 'batanes' ? <a className="story-link" href={batanesPath}>Read the Batanes story <span aria-hidden="true">↗</span></a> : null}
+            <a className="story-link" href={`/destinations/${place.slug}/`}>Read the {place.name} story <span aria-hidden="true">↗</span></a>
           </article>
         </li>)}
       </ul>
@@ -75,26 +77,25 @@ function Home() {
   </Shell>;
 }
 
-function Batanes() {
+function Guide({ place }: { place: typeof destinations[number] }) {
+  const guide = guides[place.slug];
   return <Shell story>
-    <article>
+    <article className={`guide guide-${place.slug}`}>
       <header className="story-heading">
-        <a className="back" href="/#destinations"><span aria-hidden="true">←</span> All destinations</a>
-        <p className="eyebrow">Batan Island · Northern Philippines</p>
-        <h1>Batanes</h1>
-        <p className="dek">A walk along the green edge of Batan.</p>
+        <a className="back" href="/#destinations">← All destinations</a>
+        <p className="eyebrow">{place.region}</p>
+        <h1>{place.name}</h1>
+        <p className="dek">{guide.deck}</p>
       </header>
-      <figure className="story-frame">
-        <Photo photo={batanes.photo} hero />
-        <figcaption>{batanes.photo.caption}</figcaption>
-      </figure>
-      <section className="story-body">
-        <h2>Where the hills meet the sea</h2>
-        <p>From the Vayang Rolling Hills near Basco, the land falls away in broad folds. Follow the ridgeline with your eyes and the slopes give way to open water. At sunset, the light picks out each fold in the grass.</p>
-        <p>WANDER begins here, with a landscape that rewards a closer look.</p>
-      </section>
+      <figure className="story-frame"><Photo photo={place.photo} hero /><figcaption>{place.photo.caption} · {place.photo.author}</figcaption></figure>
+      <div className="chapters">{guide.chapters.map(([title, body]) =>
+        <section key={title}><h2>{title}</h2><p>{body}</p></section>
+      )}</div>
+      <aside className="visit"><h2>Planning your visit</h2><p>{guide.advice}</p>
+        <p><a href={guide.visitor}>Local visitor information for {place.name}</a></p><a href={guide.source}>{guide.label}</a><small>Source checked 12 December 2026</small>
+      </aside>
     </article>
-    <Credits photos={[batanes.photo]} />
+    <Credits photos={[place.photo]} />
   </Shell>;
 }
 
@@ -104,10 +105,10 @@ export const pages = [
     metadata: renderToStaticMarkup(<><title>WANDER — A Philippine Travel Journal</title><meta name="description" content="Explore Batanes, Banaue, and Siquijor through an independent Philippine travel journal." /></>),
     content: renderToStaticMarkup(<Home />),
   },
-  {
-    file: 'destinations/batanes/index.html',
-    metadata: renderToStaticMarkup(<><title>Batanes — WANDER</title><meta name="description" content="Take a closer look at the Vayang Rolling Hills near Basco, Batanes." /></>),
-    content: renderToStaticMarkup(<Batanes />),
-  },
+  ...destinations.map(place => ({
+    file: `destinations/${place.slug}/index.html`,
+    metadata: renderToStaticMarkup(<><title>{place.name + ' — WANDER'}</title><meta name="description" content={guides[place.slug].deck} /></>),
+    content: renderToStaticMarkup(<Guide place={place} />),
+  })),
 ];
 

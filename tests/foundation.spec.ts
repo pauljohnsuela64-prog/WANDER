@@ -21,9 +21,9 @@ test('keyboard users can skip to main and follow the story', async ({ page }) =>
 });
 
 for (const width of [320, 390, 768, 1440]) {
-  test(`both pages fit at ${width} CSS px`, async ({ page }) => {
+  test(`all pages fit at ${width} CSS px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 850 });
-    for (const path of ['/', '/destinations/batanes/']) {
+    for (const path of ['/', '/destinations/batanes/', '/destinations/banaue/', '/destinations/siquijor/']) {
       const response = await page.goto(path);
       expect(response?.status()).toBe(200);
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
@@ -50,7 +50,7 @@ test('direct link and destination navigation work without JavaScript', async ({ 
   }
 });
 
-for (const path of ['/', '/destinations/batanes/']) {
+for (const path of ['/', '/destinations/batanes/', '/destinations/banaue/', '/destinations/siquijor/']) {
   test(`WCAG A/AA automated checks for ${path}`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(path);
