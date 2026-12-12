@@ -1,11 +1,31 @@
 # WANDER
 
-An editorial travel discovery website for Batanes, Banaue, and Siquijor. WANDER pairs place-specific photography, original stories, and practical links with optional cinematic motion.
+An independent Philippine travel journal exploring Batanes, Banaue and Siquijor through original stories, licensed landscape photography and optional cinematic motion.
 
-Phase 00 was approved. Phase 01 is merged. Phase 02 adds the three destination guides. See the [roadmap](docs/roadmap.md), [acceptance criteria](docs/acceptance.md), [research](docs/research.md), and [progress](docs/progress.md).
+![WANDER home](docs/screenshots/home.png)
 
-The separate Git repository is registered under the PolPol slug `wander`. To resume, use the project route and inspect the registered root, then retrieve the scoped handoff. See [integration verification](docs/progress.md) for the Windows fallback.
+## Run locally
 
-## Preview and verify
+Requires Node 24 and npm.
 
-Run `npm ci`, `npm run build`, and `npm run preview` from the repository. The static build includes the home page and guides for Batanes, Banaue, and Siquijor. See [Phase 02 editorial and acceptance notes](docs/phase-02.md). See the [Phase 01 foundation guide](docs/phase-01.md) for design, credits, tests, and manual acceptance.
+    npm ci
+    npm run build
+    npm run preview
+
+For tests, run npm run typecheck and npm test. Install a Playwright browser with npx playwright install chromium. WANDER_BROWSER can select an installed Chromium channel.
+
+## Built with
+
+React and TypeScript generate four static HTML documents through Vite. GSAP and ScrollTrigger enhance the readable baseline with image masks, title entrances and parallax. Native links, browser history, keyboard navigation and reduced motion support remain part of the experience.
+
+## Production
+
+Set SITE_URL to the final HTTPS origin before building for production. Without it the output carries noindex and a restrictive robots.txt. The build generates page canonicals, Open Graph tags, a sitemap and a bundle report. Vercel configuration is included. See [release preparation](docs/release.md) for deployment, acceptance and rollback.
+
+## Design and provenance
+
+Warm paper, deep green and Fraunces display typography frame an editorial reading experience. Manrope supplies compact navigation and body text. Photography credits and license links appear on each page. See the [media ledger](docs/phase-01.md#prototype-media-ledger) and [editorial sources](docs/phase-02.md).
+
+## Portfolio
+
+This project demonstrates static React rendering, typed editorial content, accessible progressive enhancement and measured motion. The implementation balances four destination routes with one reusable guide layout and destination-specific visual treatment. [Roadmap](docs/roadmap.md) · [Verification history](docs/progress.md)

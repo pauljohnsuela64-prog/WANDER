@@ -67,3 +67,10 @@ bash scripts/project.sh inspect wander
 bash scripts/memory.sh resume project wander
 bash scripts/memory.sh decisions project wander
 ```
+## Phase 04 · Release candidate prepared
+
+Phase 03 merged at 89d2ad4. Local work is on codex/phase-04-release. Version 1.0.0 metadata, favicon, social card, robots, sitemap, Vercel configuration, screenshot, README and release runbook are prepared. Build, type checks, two HTTP tests, eleven Chromium tests and release asset tests passed. Production-origin generation was smoke tested with example.com locally.
+
+Production JS remains 46,391 bytes gzip (45.3 KiB). Phase 03 transfer and frame measurements remain the baseline because the motion bundle is unchanged. Added PNG/JPEG files are fetched only when requested. Fresh hosted mobile measurements are pending deployment approval.
+
+Firefox/WebKit and physical-device acceptance remain open. Native Bash helpers returned no output and remain unverified. SITE_URL requires the chosen HTTPS origin. See docs/release.md for manual acceptance, deployment and rollback.
