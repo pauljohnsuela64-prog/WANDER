@@ -1,5 +1,11 @@
 # WANDER progress
 
+## Phase 02 · Destination guides ready for manual acceptance
+
+Phase 01 passed manual acceptance and merged at de77019. Phase 02 is uncommitted on codex/phase-02-guides. All three guides have original chapters, dated primary-source visitor links, accessible responsive photographs and linked credits. See [editorial record and manual checks](phase-02.md).
+
+TypeScript, production build, two HTTP tests and ten Chromium tests passed. At 390 CSS px and DPR 2, median cold transfer over three local runs was 597.4 KiB for home, 182.0 for Batanes, 243.0 for Banaue and 194.1 for Siquijor. All pages ship zero browser JavaScript. Manual visual, zoom, screen-reader and cross-device acceptance remains open.
+
 ## Phase 01 · Foundation implemented, manual acceptance pending
 
 Updated 2026-12-12, Asia/Manila. Phase 00 was approved and native Bash helper verification remains a non-blocking follow-up. Phase 01 work is in the working tree on `codex/phase-01-foundation`, based on `95c8c21`.

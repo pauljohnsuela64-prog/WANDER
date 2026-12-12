@@ -15,6 +15,8 @@ after(() => server?.close());
 test('serves distinct static entry documents and a real 404', async () => {
   for (const [path, title, heading] of [
     ['/', 'WANDER — A Philippine Travel Journal', 'A little'],
+    ['/destinations/banaue/', 'Banaue — WANDER', 'Banaue'],
+    ['/destinations/siquijor/', 'Siquijor — WANDER', 'Siquijor'],
     ['/destinations/batanes/', 'Batanes — WANDER', 'Batanes'],
   ]) {
     const response = await fetch(base + path);
@@ -25,7 +27,7 @@ test('serves distinct static entry documents and a real 404', async () => {
     assert.doesNotMatch(html, /<script\b/);
     assert.match(html, /<meta name="description" content="[^"]+"/);
   }
-  assert.equal((await fetch(base + '/destinations/banaue/')).status, 404);
+  assert.equal((await fetch(base + '/destinations/unknown/')).status, 404);
 });
 
 test('serves the referenced CSS, responsive photos, and font notices', async () => {
@@ -40,4 +42,3 @@ test('serves the referenced CSS, responsive photos, and font notices', async () 
     assert.ok((await response.arrayBuffer()).byteLength > 0, path);
   }
 });
-

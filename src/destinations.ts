@@ -39,7 +39,7 @@ export const destinations = [
     },
   },
   {
-    slug: 'siquijor', name: 'Siquijor', region: 'Central Visayas',
+    slug: 'siquijor', name: 'Siquijor', region: 'Maria, Siquijor',
     teaser: 'Clear water and rocky coves along an island shore.',
     photo: {
       file: 'salagdoong', width: 960, height: 720,
@@ -49,4 +49,3 @@ export const destinations = [
     },
   },
 ] as const satisfies readonly Destination[];
-
