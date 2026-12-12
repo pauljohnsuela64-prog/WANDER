@@ -1,8 +1,29 @@
-# Phase 00 progress
+# WANDER progress
 
-Established 2026-12-12, Asia/Manila. Planning and local registration are in place. Native PolPol helper verification is open, and Phase 01 awaits explicit approval.
+## Phase 01 · Foundation implemented, manual acceptance pending
 
-## Verification
+Updated 2026-12-12, Asia/Manila. Phase 00 was approved and native Bash helper verification remains a non-blocking follow-up. Phase 01 work is in the working tree on `codex/phase-01-foundation`, based on `95c8c21`.
+
+- Built the journal home with three destination previews and the Batanes prototype at `/destinations/batanes/`. Build-time React rendering creates separately addressable HTML pages with distinct titles and descriptions. The build ships zero browser JavaScript.
+- Established the editorial layout, typography, palette, shared shell and photo rendering, accessible native navigation, and a sourced responsive image set. Static content and component boundaries are ready for later motion experiments.
+- Production build and TypeScript checks passed. Two HTTP tests verified distinct pages, a real 404 for an unpublished route, responsive assets, CSS, and font notices.
+- Eight bundled Chromium tests passed. Coverage includes four widths (320/390/768/1440 CSS px) on both pages, image loading, reduced-motion emulation, skip-link and keyboard focus, direct navigation with JavaScript disabled, refresh and history, and axe WCAG A/AA rules on each page.
+- Visually reviewed 1440 CSS px desktop and 390 CSS px mobile previews. Screen-reader, zoom, physical-device, and cross-browser acceptance are pending.
+
+Three cold Chromium loopback runs per route at 390 × 844 CSS px, DPR 2, 150 ms latency, 1.6 Mbps download and 4× CPU slowdown yielded these medians. The starting budgets are 175 KiB gzip initial JavaScript and 750 KiB initial mobile transfer.
+
+| Route | Initial JS | Transfer | LCP | CLS |
+| --- | ---: | ---: | ---: | ---: |
+| Home | 0 KiB | 597.2 KiB | 1.75 s | 0.017 |
+| Batanes | 0 KiB | 181.4 KiB | 1.37 s | 0.0014 |
+
+**Next action** — Review the local preview and complete [Phase 01 manual acceptance](phase-01.md#manual-acceptance). Phase 02 is pending that review.
+
+## Phase 00 · Historical verification
+
+Established 2026-12-12, Asia/Manila. At the end of Phase 00, planning and local registration were in place and native PolPol helper verification was open.
+
+### Verification
 
 - The catalog exposed the global polpol-workspace skill. Its local manifest matched the workspace bridge template byte for byte. Its pointer read /c/PolPol-AI-Workspace, where AGENTS.md, scripts/agent.sh, and the bundled skills were readable.
 - Both Git Bash launch paths failed with NtCreateDirectoryObject 0xC0000022 before the scripts ran. WSL was unavailable. PowerShell and Git were used against the documented PolPol layout. No central scripts were changed.
@@ -11,9 +32,9 @@ Established 2026-12-12, Asia/Manila. Planning and local registration are in plac
 - WANDER is on main with no commits. The working tree contains Phase 00 documentation. Build, browser, and accessibility testing apply after the site exists.
 - The live tool catalog exposed Codebase Memory MCP. An index was unnecessary for the documentation-only repository. Research used public primary sources via web search. The Obsidian start page was consulted and no vault notes were edited.
 
-## Native smoke test
+### Native smoke test
 
-From a Git Bash session that can start, run the following from the central workspace. Expect the plan to select the WANDER brief, locate to return /c/WANDER, inspect to report main with no commits and list available source docs, and resume to print only the WANDER handoff.
+From a Git Bash session that can start, run the following from the central workspace. Expect the plan to select the WANDER brief, locate to return /c/WANDER, inspect to report the active branch and available source docs, and resume to print only the WANDER handoff.
 
 ```bash
 cd /c/PolPol-AI-Workspace
@@ -25,7 +46,3 @@ bash scripts/project.sh inspect wander
 bash scripts/memory.sh resume project wander
 bash scripts/memory.sh decisions project wander
 ```
-
-## Next action
-
-Review the roadmap and acceptance criteria. Run the native smoke test when Git Bash is available. The first implementation milestone requires user approval.
